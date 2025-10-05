@@ -43,28 +43,56 @@ struct iPodBody: View {
 }
 
 struct Screen: View {
+    // Цвета из Figma
+    private let screenTop = Color(.sRGB, red: 226/255, green: 222/255, blue: 215/255, opacity: 1) // #E2DED7
+    private let screenBottom = Color(.sRGB, red: 171/255, green: 167/255, blue: 157/255, opacity: 1) // #ABA79D
+
     @State private var progress: Double = 0.4
 
     var body: some View {
         ZStack(alignment: .top) {
-            RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .fill(Color(.sRGB, white: 0.7, opacity: 1))
+            RoundedRectangle(cornerRadius: 7, style: .continuous)
+                .fill(
+                    LinearGradient(
+                        gradient: Gradient(stops: [
+                            .init(color: screenTop,    location: 0.0),
+                            .init(color: screenBottom, location: 1.0)
+                        ]),
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                )
                 .overlay(
-                    RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    RoundedRectangle(cornerRadius: 7, style: .continuous)
                         .stroke(.black.opacity(0.3), lineWidth: 1)
                 )
                 .overlay(
-                    RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    RoundedRectangle(cornerRadius: 7, style: .continuous)
                         .strokeBorder(.black.opacity(0.08), lineWidth: 3)
                         .blur(radius: 0.8)
-                        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                        .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
                 )
+                .overlay(
+                    RoundedRectangle(cornerRadius: 7, style: .continuous)
+                        .stroke(Color.black.opacity(0.10), lineWidth: 8)
+                        .blur(radius: 6)
+                        .offset(x: 2, y: 3)
+                        .mask(
+                            RoundedRectangle(cornerRadius: 7, style: .continuous)
+                                .fill(
+                                    LinearGradient(colors: [.black, .clear],
+                                                   startPoint: .bottomTrailing,
+                                                   endPoint: .topLeading)
+                                )
+                        )
+                )
+
             VStack(spacing: 10) {
                 // Верхняя панель + линия ближе друг к другу
                 VStack(spacing: 2) {
                     HStack(spacing: 10) {
                         Text("Apple Music")
-                            .font(.system(size: 16, weight: .semibold, design: .rounded))
+                            .font(.custom("ChicagoFLF", size: 16))
                             .foregroundStyle(.black)
                         Spacer()
                         Image(systemName: "battery.100")
@@ -87,13 +115,13 @@ struct Screen: View {
                     Spacer(minLength: 0)
                     VStack(spacing: 6) {
                         Text("Good Hair Day")
-                            .font(.system(size: 18, weight: .semibold, design: .rounded))
+                            .font(.custom("ChicagoFLF", size: 16))
                             .foregroundStyle(.black)
                         VStack {
                             Text(" ChemicalMullet –")
                             Text("Ultraviolet Salon")
                         }
-                        .font(.system(size: 15, weight: .regular))
+                        .font(.custom("ChicagoFLF", size: 16))
                         .foregroundStyle(.black.opacity(0.8))
                     }
                     .multilineTextAlignment(.center)

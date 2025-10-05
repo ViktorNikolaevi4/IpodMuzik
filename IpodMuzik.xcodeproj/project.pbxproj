@@ -10,9 +10,22 @@
 		B613A9422E91B8420036F68D /* IpodMuzik.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = IpodMuzik.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		B6957F992E92C13300926D71 /* Exceptions for "IpodMuzik" folder in "IpodMuzik" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = B613A9412E91B8420036F68D /* IpodMuzik */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		B613A9442E91B8420036F68D /* IpodMuzik */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				B6957F992E92C13300926D71 /* Exceptions for "IpodMuzik" folder in "IpodMuzik" target */,
+			);
 			path = IpodMuzik;
 			sourceTree = "<group>";
 		};
@@ -260,6 +273,7 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = IpodMuzik/Info.plist;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -294,6 +308,7 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = IpodMuzik/Info.plist;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
